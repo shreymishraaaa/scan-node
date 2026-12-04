@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #102033; background: #f6f8fa; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f6f8fa; color: #102033; }
+button, input, select { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .button { @apply inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-brand/30; }
+  .button-secondary { @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-50; }
+  .button-danger { @apply inline-flex items-center justify-center rounded-xl bg-rose-600 px-4 py-2.5 font-semibold text-white transition hover:bg-rose-700; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+}
+
+/* Mobile: grid items default to min-width:auto, so one wide child (a nowrap table, a long
+   label) would stretch the whole column past the screen. Let them shrink instead. */
+.grid > * { min-width: 0; }
+@media (max-width: 640px) {
+  .card { padding: 1rem; }
+  /* iOS Safari zooms the page when a focused field's text is under 16px. */
+  input, select, textarea { font-size: 16px !important; }
+}
+code { overflow-wrap: anywhere; }

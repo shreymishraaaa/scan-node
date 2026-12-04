@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.next/
+dist/
+# Google service-account keys and other credentials — never commit
+google-service-account*.json
+*service-account*.json
+*.pem
+*.key
+.DS_Store
